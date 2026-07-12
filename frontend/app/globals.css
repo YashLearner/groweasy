@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink dark:bg-canvasDark dark:text-inkDark antialiased;
+  }
+}
+
+/* Sticky table header helper - kept out of Tailwind arbitrary-class soup
+   for clarity, since it's used by two different table components. */
+.sticky-thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Slim scrollbars for the data tables so horizontal/vertical scroll feels
+   intentional rather than accidental overflow. */
+.data-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.data-scroll::-webkit-scrollbar-thumb {
+  background-color: theme("colors.line");
+  border-radius: 999px;
+}
+.dark .data-scroll::-webkit-scrollbar-thumb {
+  background-color: theme("colors.lineDark");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

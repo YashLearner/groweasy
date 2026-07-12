@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CLAUDE_MODEL=${CLAUDE_MODEL:-claude-sonnet-4-5-20250929}
+      - PORT=4000
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:3000}
+      - BATCH_SIZE=${BATCH_SIZE:-25}
+      - MAX_BATCH_RETRIES=${MAX_BATCH_RETRIES:-3}
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+    depends_on:
+      - backend
